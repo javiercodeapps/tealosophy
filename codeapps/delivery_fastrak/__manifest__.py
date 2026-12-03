@@ -16,7 +16,7 @@ Integración logística con FastTrack TMS (Proteus) desde los albaranes de entre
     'license': 'LGPL-3',
     'depends': ['stock', 'mail'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/ir_cron_data.xml',
         'views/res_config_settings_views.xml',
         'views/stock_picking_views.xml',
