@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_inherit_fastrak" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.fastrak</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_fastrak_generate_guide" string="Generar Guía Fastrak"
+                        type="object" class="btn-primary" icon="fa-truck"
+                        invisible="fastrak_guia or picking_type_code != 'outgoing'"/>
+                <button name="action_fastrak_print_label" string="Imprimir Etiqueta Fastrak"
+                        type="object" class="btn-secondary" icon="fa-print"
+                        invisible="not fastrak_guia"/>
+                <button name="action_fastrak_update_tracking" string="Actualizar Estado"
+                        type="object" class="btn-secondary" icon="fa-refresh"
+                        invisible="not fastrak_guia"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Fastrak" name="fastrak">
+                    <div class="alert alert-warning" role="alert"
+                         invisible="not fastrak_missing_data">
+                        <i class="fa fa-exclamation-triangle" title="Datos incompletos"/>
+                        <b> Datos pendientes para generar la guía:</b>
+                        <field name="fastrak_missing_data" class="fw-bold"/>
+                    </div>
+                    <group>
+                        <group string="Despacho">
+                            <field name="fastrak_guia"/>
+                            <field name="fastrak_state"/>
+                            <field name="fastrak_last_update"/>
+                            <field name="fastrak_label_attachment_id"
+                                   context="{'default_res_model': 'stock.picking', 'default_res_id': id}"/>
+                        </group>
+                        <group string="Datos del Envío">
+                            <field name="fastrak_fragil"/>
+                            <field name="fastrak_valor_declarado"/>
+                            <field name="fastrak_observaciones" placeholder="Observaciones para el transportista"/>
+                        </group>
+                    </group>
+                    <separator string="Historial de Seguimiento"/>
+                    <field name="fastrak_event_ids" readonly="1">
+                        <list>
+                            <field name="fecha_hora"/>
+                            <field name="estado"/>
+                            <field name="codigo_estado" optional="show"/>
+                            <field name="receptor" optional="show"/>
+                            <field name="detalles" optional="hide"/>
+                            <field name="source" optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="vpicktree_inherit_fastrak" model="ir.ui.view">
+        <field name="name">stock.picking.tree.inherit.fastrak</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <field name="origin" position="after">
+                <field name="fastrak_guia" optional="hide"/>
+                <field name="fastrak_state" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_picking_internal_search_inherit_fastrak" model="ir.ui.view">
+        <field name="name">stock.picking.search.inherit.fastrak</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <field name="origin" position="after">
+                <field name="fastrak_guia" string="Guía Fastrak"/>
+            </field>
+            <filter name="delivery" position="after">
+                <separator/>
+                <filter name="fastrak_pending" string="Fastrak: Sin Guía"
+                        domain="[('fastrak_guia', '=', False), ('picking_type_code', '=', 'outgoing')]"/>
+                <filter name="fastrak_active" string="Fastrak: En Curso"
+                        domain="[('fastrak_state', 'in', ('creado', 'en_proceso', 'en_transito', 'en_reparto'))]"/>
+                <filter name="fastrak_delivered" string="Fastrak: Entregados"
+                        domain="[('fastrak_state', '=', 'entregado')]"/>
+                <filter name="fastrak_incident" string="Fastrak: Con Incidencia"
+                        domain="[('fastrak_state', '=', 'incidencia')]"/>
+            </filter>
+            <group>
+                <filter string="Estado Fastrak" name="fastrak_state"
+                        context="{'group_by': 'fastrak_state'}"/>
+            </group>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_fastrak" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.fastrak</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Fastrak" string="Fastrak" name="fastrak">
+                    <block title="Conexión con FastTrack TMS" name="fastrak_connection_container">
+                        <setting id="fastrak_environment" string="Entorno"
+                                 help="Elija el entorno de la API: Sandbox para pruebas o Producción para despachos reales.">
+                            <field name="fastrak_environment"/>
+                            <field name="fastrak_url_sandbox"/>
+                            <field name="fastrak_url_prod"/>
+                        </setting>
+                        <setting id="fastrak_api_token" string="Token de API"
+                                 help="Token de acceso generado por FastTrack (/api/auth/login).">
+                            <field name="fastrak_api_token" password="True"/>
+                        </setting>
+                        <setting id="fastrak_test" string="Probar Conexión"
+                                 help="Verifica la conectividad contra la API de Fastrak (v2/dummy-test).">
+                            <button name="action_fastrak_test_connection" string="Probar Conexión"
+                                    type="object" class="btn-secondary" icon="fa-bolt"/>
+                        </setting>
+                    </block>
+                    <block title="Operación" name="fastrak_operation_container">
+                        <setting id="fastrak_sucursal" string="Sucursal y Servicio"
+                                 help="Código de sucursal FastTrack y servicio de entrega por defecto.">
+                            <field name="fastrak_codigo_sucursal" placeholder="9999"/>
+                            <field name="fastrak_codigo_servicio" placeholder="004"/>
+                            <field name="fastrak_tipo_operacion"/>
+                            <field name="fastrak_pago_en"/>
+                            <field name="fastrak_default_weight"/>
+                            <field name="fastrak_default_value"/>
+                        </setting>
+                        <setting id="fastrak_auto_generate" string="Generación de Guía"
+                                 help="Si se activa, la guía se genera automáticamente al validar el albarán de entrega.">
+                            <field name="fastrak_auto_generate"/>
+                        </setting>
+                    </block>
+                    <block title="Webhook de Seguimiento" name="fastrak_webhook_container">
+                        <setting id="fastrak_webhook" string="Notificaciones de Estado"
+                                 help="Registra el endpoint de Odoo en Fastrak para recibir cada cambio de estado de las guías.">
+                            <field name="fastrak_webhook_usuario"/>
+                            <field name="fastrak_webhook_sucursal"/>
+                            <field name="fastrak_webhook_token" password="True"/>
+                            <button name="action_fastrak_register_webhook" string="Registrar Webhook"
+                                    type="object" class="btn-primary" icon="fa-link"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>
