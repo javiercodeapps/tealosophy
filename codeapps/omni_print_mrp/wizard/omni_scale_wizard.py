@@ -14,12 +14,12 @@ class OmniScaleWizard(models.TransientModel):
     move_id = fields.Many2one(
         'stock.move', string='Componente', readonly=True)
     weight = fields.Float(
-        string='Peso leído (kg)',
+        string='Peso leído (kg)', digits='Product Unit',
         help='Peso leído de la balanza vía el agente Omni Print.')
     error_msg = fields.Char(string='Aviso', compute='_compute_display')
     component_display = fields.Char(string='Componente', compute='_compute_display')
-    expected_qty = fields.Float(string='Esperado', compute='_compute_display')
-    consumed_qty = fields.Float(string='Consumido', compute='_compute_display')
+    expected_qty = fields.Float(string='Esperado', compute='_compute_display', digits='Product Unit')
+    consumed_qty = fields.Float(string='Consumido', compute='_compute_display', digits='Product Unit')
     uom_name = fields.Char(compute='_compute_display')
     is_mass = fields.Boolean(compute='_compute_display')
 
