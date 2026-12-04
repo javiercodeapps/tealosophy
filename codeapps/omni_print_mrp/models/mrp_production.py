@@ -35,8 +35,8 @@ class MrpProduction(models.Model):
             'uom_name': move.uom_id.name,
             'expected_qty': move.product_uom_qty,
             'consumed_qty': move.quantity,
-            'is_mass': move.product_uom.category_id == self.env.ref(
-                'uom.product_uom_categ_kgm').category_id if move.product_uom else False,
+            'is_mass': move.uom_id.category_id == self.env.ref(
+                'uom.product_uom_categ_kgm').category_id if move.uom_id else False,
         }
 
     def action_omni_scale_wizard(self):

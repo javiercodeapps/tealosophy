@@ -70,11 +70,11 @@ class OmniScaleWizard(models.TransientModel):
                 'conectada al agente Omni Print.'))
         kg = self.env.ref('uom.product_uom_kgm')
         move = self.move_id
-        if move.product_uom.category_id != kg.category_id:
+        if move.uom_id.category_id != kg.category_id:
             raise UserError(_(
                 'El componente no se mide en masa (kg/g); no se puede definir '
                 'su cantidad por peso.'))
-        qty = kg._compute_quantity(self.weight, move.product_uom, rounding_method='HALF-UP')
+        qty = kg._compute_quantity(self.weight, move.uom_id, rounding_method='HALF-UP')
         total = move.quantity + qty if accumulate else qty
         move._set_quantity_done(total)
         move.picked = True
