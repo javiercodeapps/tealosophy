@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="omni_print_mrp.OmniScaleWeight">
+        <div class="o_omni_scale_widget d-flex align-items-center gap-2">
+            <button type="button" class="btn btn-secondary" t-on-click="() => this.readScale()"
+                    t-att-disabled="state.reading" t-esc="props.title"/>
+            <i class="fa fa-balance-scale text-muted" title="Balanza Omni Print"/>
+            <span t-if="state.reading" class="text-muted">leyendo balanza…</span>
+            <span t-if="state.error" class="text-danger small" t-esc="state.error"/>
+        </div>
+    </t>
+
+</templates>

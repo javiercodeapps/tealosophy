@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_workorder_form_view_inherit_omni_print_mrp" model="ir.ui.view">
+        <field name="name">mrp.workorder.form.inherit.omni.print.mrp</field>
+        <field name="model">mrp.workorder</field>
+        <field name="inherit_id" ref="mrp.mrp_production_workorder_form_view_inherit"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_omni_scale_wizard" type="object" class="oe_stat_button"
+                        icon="balance-scale" string="Pesar Componente"
+                        invisible="production_state in ('done', 'cancel') or state in ('done', 'cancel')"
+                        groups="stock.group_stock_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Pesar</span>
+                        <span class="o_stat_text">Componente</span>
+                    </div>
+                </button>
+            </div>
+        </field>
+    </record>
+
+    <record id="mrp_production_form_view_inherit_omni_print_mrp" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.omni.print.mrp</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_omni_scale_wizard" type="object" class="oe_stat_button"
+                        icon="balance-scale" string="Pesar Componente"
+                        invisible="state in ('done', 'cancel')"
+                        groups="stock.group_stock_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Pesar</span>
+                        <span class="o_stat_text">Componente</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
