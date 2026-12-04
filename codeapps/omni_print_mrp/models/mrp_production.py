@@ -26,6 +26,17 @@ class MrpProduction(models.Model):
             return False, _('"%s" no es un componente pendiente de esta orden de producción.') % product.display_name
         return moves[0], ''
 
+    def _omni_uom_is_mass(self, uom):
+        """True si la unidad pertenece a la familia de masa (g/kg/t/oz/lb).
+
+        En Odoo 20 no existen categorías de UoM: la familia se verifica por el
+        parent_path (gram es la unidad de referencia de la familia).
+        """
+        gram = self.env.ref('uom.product_uom_gram')
+        return bool(
+            uom and uom.parent_path and gram.parent_path
+            and uom.parent_path.startswith(gram.parent_path))
+
     def _omni_scale_component_info(self, move):
         """Datos del componente para mostrar en el wizard (serializables por RPC)."""
         self.ensure_one()
@@ -35,8 +46,7 @@ class MrpProduction(models.Model):
             'uom_name': move.uom_id.name,
             'expected_qty': move.product_uom_qty,
             'consumed_qty': move.quantity,
-            'is_mass': move.uom_id.category_id == self.env.ref(
-                'uom.product_uom_categ_kgm').category_id if move.uom_id else False,
+            'is_mass': self._omni_uom_is_mass(move.uom_id),
         }
 
     def action_omni_scale_wizard(self):
