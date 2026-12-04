@@ -32,12 +32,12 @@ class MrpProduction(models.Model):
                 required = production._get_required_component_qty(move)
                 reserved = move.quantity
                 if float_compare(required, reserved,
-                                 precision_rounding=move.product_uom.rounding) > 0:
+                                 precision_rounding=move.uom_id.rounding) > 0:
                     missing.append(_(
                         '- %s: falta %s %s en %s (reservado: %s)')
                         % (move.product_id.display_name,
                            required - reserved,
-                           move.product_uom.name,
+                           move.uom_id.name,
                            move.location_id.complete_name,
                            reserved))
             if missing:
