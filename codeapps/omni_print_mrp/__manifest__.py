@@ -19,6 +19,7 @@ Wizard de escaneo + pesaje para la fabricación:
     'category': 'Manufacturing/Manufacturing',
     'depends': ['mrp'],
     'data': [
+        'security/ir.access.csv',
         'views/omni_scale_wizard_views.xml',
         'views/mrp_views.xml',
     ],
