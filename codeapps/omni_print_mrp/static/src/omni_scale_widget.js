@@ -1,7 +1,8 @@
 /** @odoo-module **/
 
-import { Component, proxy } from "@odoo/owl";
+import { Component, proxy, t, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
+import { standardWidgetProps } from "@web/views/widgets/standard_widget_props";
 
 const AGENT_URL = "http://127.0.0.1:32276";
 
@@ -11,6 +12,11 @@ const AGENT_URL = "http://127.0.0.1:32276";
  */
 export class OmniScaleWeight extends Component {
     static template = "omni_print_mrp.OmniScaleWeight";
+
+    props = useProps({
+        ...standardWidgetProps,
+        title: t.string().optional(),
+    });
 
     setup() {
         this.state = proxy({
