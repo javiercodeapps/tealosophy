@@ -28,7 +28,7 @@
                 <group>
                     <div class="o_omni_scale_row d-flex align-items-center gap-2">
                         <widget name="omni_scale_weight" title="Tomar Peso"/>
-                        <field name="weight" readonly="1" class="o_field_float w-25"/>
+                        <field name="weight" readonly="1" force_save="1" class="o_field_float w-25"/>
                     </div>
                 </group>
                 <footer>

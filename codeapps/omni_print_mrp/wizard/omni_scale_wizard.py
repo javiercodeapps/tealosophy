@@ -62,14 +62,17 @@ class OmniScaleWizard(models.TransientModel):
 
     def _omni_register(self, accumulate):
         self.ensure_one()
-        if not self.move_id or self.move_id not in self.production_id.move_raw_ids:
-            raise UserError(_('Primero escané el código del componente a pesar.'))
+        # El move_id seteado por el onchange no viaja al servidor (campo
+        # readonly/invisible se descarta al guardar): se re-resuelve desde el
+        # código escaneado.
+        move, error = self.production_id._omni_scale_find_component(self.barcode)
+        if error:
+            raise UserError(error)
         if self.weight <= 0:
             raise UserError(_(
                 'No hay peso leído. Presioné "Tomar Peso" con la balanza '
                 'conectada al agente Omni Print.'))
         kg = self.env.ref('uom.product_uom_kgm')
-        move = self.move_id
         if not self.production_id._omni_uom_is_mass(move.uom_id):
             raise UserError(_(
                 'El componente no se mide en masa (kg/g); no se puede definir '
@@ -94,10 +97,11 @@ class OmniScaleWizard(models.TransientModel):
     def action_clear_consumption(self):
         """Vuelve a cero el consumo registrado del componente escaneado."""
         self.ensure_one()
-        if not self.move_id:
-            raise UserError(_('No hay componente cargado.'))
-        self.move_id._set_quantity_done(0)
-        self.move_id.picked = False
+        move, error = self.production_id._omni_scale_find_component(self.barcode)
+        if error:
+            raise UserError(error)
+        move._set_quantity_done(0)
+        move.picked = False
         self.barcode = False
         self.move_id = False
         return True
