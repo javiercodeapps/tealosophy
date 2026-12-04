@@ -1,6 +1,5 @@
 from odoo import _, models
 from odoo.exceptions import UserError
-from odoo.tools import float_compare, float_is_zero
 
 
 class MrpProduction(models.Model):
@@ -10,7 +9,7 @@ class MrpProduction(models.Model):
         """Cantidad de componente necesaria para la tanda que se produce ahora."""
         self.ensure_one()
         qty_producing = self.qty_producing or self.product_qty
-        if float_is_zero(self.product_qty, precision_digits=6):
+        if self.uom_id.is_zero(self.product_qty):
             return move.product_uom_qty
         return move.product_uom_qty * (qty_producing / self.product_qty)
 
@@ -31,12 +30,11 @@ class MrpProduction(models.Model):
                     lambda m: m.state not in ('done', 'cancel') and m.product_uom_qty):
                 required = production._get_required_component_qty(move)
                 reserved = move.quantity
-                if float_compare(required, reserved,
-                                 precision_rounding=move.uom_id.rounding) > 0:
+                if move.uom_id.compare(required, reserved) > 0:
                     missing.append(_(
                         '- %s: falta %s %s en %s (reservado: %s)')
                         % (move.product_id.display_name,
-                           required - reserved,
+                           move.uom_id.round(required - reserved),
                            move.uom_id.name,
                            move.location_id.complete_name,
                            reserved))
