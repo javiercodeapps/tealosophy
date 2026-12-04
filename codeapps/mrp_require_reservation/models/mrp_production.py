@@ -1,4 +1,4 @@
-from odoo import _
+from odoo import _, models
 from odoo.exceptions import UserError
 from odoo.tools import float_compare, float_is_zero
 
