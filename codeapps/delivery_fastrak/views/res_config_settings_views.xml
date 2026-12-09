@@ -15,9 +15,10 @@
                             <field name="fastrak_url_sandbox"/>
                             <field name="fastrak_url_prod"/>
                         </setting>
-                        <setting id="fastrak_api_token" string="Token de API"
-                                 help="Token de acceso generado por FastTrack (/api/auth/login).">
+                        <setting id="fastrak_api_token" string="Tokens de API"
+                                 help="Token de acceso por ambiente, generado por FastTrack (/api/auth/login). Cada ambiente tiene su propio token.">
                             <field name="fastrak_api_token" password="True"/>
+                            <field name="fastrak_api_token_prod" password="True"/>
                         </setting>
                         <setting id="fastrak_test" string="Probar Conexión"
                                  help="Verifica la conectividad contra la API de Fastrak (/v2/provincias) usando el token y la URL del entorno activo.">

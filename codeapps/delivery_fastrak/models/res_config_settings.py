@@ -11,7 +11,11 @@ class ResConfigSettings(models.TransientModel):
     fastrak_url_sandbox = fields.Char(
         related='company_id.fastrak_url_sandbox', readonly=False, string='URL Sandbox')
     fastrak_api_token = fields.Char(
-        related='company_id.fastrak_api_token', readonly=False, string='Token API Fastrak')
+        related='company_id.fastrak_api_token', readonly=False,
+        string='Token API Fastrak (Sandbox)')
+    fastrak_api_token_prod = fields.Char(
+        related='company_id.fastrak_api_token_prod', readonly=False,
+        string='Token API Fastrak (Producción)')
     fastrak_codigo_sucursal = fields.Char(
         related='company_id.fastrak_codigo_sucursal', readonly=False, string='Código de Sucursal')
     fastrak_codigo_servicio = fields.Char(

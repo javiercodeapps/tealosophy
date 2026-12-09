@@ -29,8 +29,16 @@ class ResCompany(models.Model):
              'https://fasttrack.proteus.com.ar/api/{cliente}/tms.',
     )
     fastrak_api_token = fields.Char(
-        string='Token API Fastrak',
-        help='Token de acceso (access_token) generado por el sistema FastTrack (/api/auth/login).',
+        string='Token API Fastrak (Sandbox)',
+        help='Token de acceso del ambiente de pruebas (access_token generado '
+             'por FastTrack en /api/auth/login). Cada ambiente tiene su propio '
+             'token: no reutilizar el de producción.',
+    )
+    fastrak_api_token_prod = fields.Char(
+        string='Token API Fastrak (Producción)',
+        copy=False,
+        help='Token de acceso del ambiente de producción, que FastTrack '
+             'entregará junto con la URL de producción al pasar a operar.',
     )
     fastrak_codigo_sucursal = fields.Char(
         string='Código de Sucursal',
@@ -86,9 +94,11 @@ class ResCompany(models.Model):
         from .fastrak_client import FastrakClient
         if self.fastrak_environment == 'prod':
             url = self.fastrak_url_prod
+            token = self.fastrak_api_token_prod
         else:
             url = self.fastrak_url_sandbox
-        return FastrakClient(url, self.fastrak_api_token)
+            token = self.fastrak_api_token
+        return FastrakClient(url, token)
 
     def fastrak_webhook_url(self):
         """URL absoluta del endpoint que recibe los callbacks de FastTrack."""
