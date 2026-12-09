@@ -6,7 +6,8 @@
         <field name="inherit_id" ref="base.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//form" position="inside">
-                <app data-string="Fastrak" string="Fastrak" name="fastrak">
+                <app data-string="Fastrak" string="Fastrak" name="fastrak"
+                     logo="/delivery_fastrak/static/description/fastrak_logo.png">
                     <block title="Conexión con FastTrack TMS" name="fastrak_connection_container">
                         <setting id="fastrak_environment" string="Entorno"
                                  help="Elija el entorno de la API: Sandbox para pruebas o Producción para despachos reales.">
