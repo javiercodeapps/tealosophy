@@ -23,6 +23,9 @@
                                  help="Verifica la conectividad contra la API de Fastrak (/v2/provincias) usando el token y la URL del entorno activo.">
                             <button name="action_fastrak_test_connection" string="Probar Conexión"
                                     type="object" class="btn-secondary" icon="fa-bolt"/>
+                            <button name="action_fastrak_test_quote" string="Probar Cotización"
+                                    type="object" class="btn-secondary" icon="fa-calculator"
+                                    help="Cotización de prueba contra /v2/cotizador. No requiere código de sucursal y no crea guías: valida el circuito completo (token, servicio y bultos con dimensiones)."/>
                         </setting>
                     </block>
                     <block title="Operación" name="fastrak_operation_container">

@@ -67,6 +67,52 @@ class ResConfigSettings(models.TransientModel):
             },
         }
 
+    def action_fastrak_test_quote(self):
+        """Prueba de integración completa contra /v2/cotizador.
+
+        A diferencia de la guía, el cotizador no requiere código de sucursal,
+        así que valida token, URL, servicio y composición de bultos sin crear
+        ningún despacho. Requiere ``dimensiones`` en cada producto (el servidor
+        lo exige aunque el spec lo marque opcional).
+        """
+        self.ensure_one()
+        company = self.company_id
+        payload = {
+            'codigo_servicio': company.fastrak_codigo_servicio or '004',
+            'cp_origen': '1870',
+            'cp_destino': '1001',
+            'valor_declarado': 0,
+            'is_urgente': False,
+            'productos': [{
+                'bultos': 1,
+                'peso': 1,
+                'descripcion': 'Prueba de integracion Odoo',
+                'dimensiones': {'alto': 10, 'largo': 10, 'profundidad': 10},
+            }],
+        }
+        try:
+            response = company.fastrak_client().call('v2/cotizador', payload)
+        except Exception as exc:
+            message = str(exc)
+            message_type = 'danger'
+        else:
+            flete = response.get('importe_total_flete')
+            message = _(
+                'Cotización OK: servicio %s, flete total %s (fecha pactada: %s).'
+            ) % (payload['codigo_servicio'], flete,
+                 response.get('fecha_pactada') or '-')
+            message_type = 'info'
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': _('Fastrak'),
+                'message': message,
+                'type': message_type,
+                'sticky': False,
+            },
+        }
+
     def action_fastrak_register_webhook(self):
         """Registra el webhook de seguimiento en Fastrak (/v2/integracion)."""
         self.ensure_one()
