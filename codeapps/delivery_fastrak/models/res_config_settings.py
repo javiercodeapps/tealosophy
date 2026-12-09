@@ -35,16 +35,26 @@ class ResConfigSettings(models.TransientModel):
         related='company_id.fastrak_webhook_sucursal', readonly=False, string='Sucursal de Webhook')
 
     def action_fastrak_test_connection(self):
-        """Prueba la conectividad contra el endpoint dummy-test del entorno activo."""
+        """Prueba la conectividad contra /v2/provincias del entorno activo.
+
+        Se usa el catálogo de provincias en lugar de dummy-test porque en
+        algunas instalaciones de FastTrack ese endpoint no está habilitado.
+        """
         self.ensure_one()
         try:
             client = self.company_id.fastrak_client()
-            response = client.call('v2/dummy-test')
+            response = client.call('v2/provincias')
         except Exception as exc:
             message = str(exc)
             message_type = 'danger'
         else:
-            message = _('Conexión con Fastrak OK: %s') % (response.get('message') or response)
+            count = len(response) if isinstance(response, list) else None
+            if count:
+                message = _(
+                    'Conexión con Fastrak OK: token y URL válidos '
+                    '(%s provincias en el catálogo).') % count
+            else:
+                message = _('Conexión con Fastrak OK: %s') % (response,)
             message_type = 'info'
         return {
             'type': 'ir.actions.client',

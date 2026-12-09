@@ -19,7 +19,7 @@
                             <field name="fastrak_api_token" password="True"/>
                         </setting>
                         <setting id="fastrak_test" string="Probar Conexión"
-                                 help="Verifica la conectividad contra la API de Fastrak (v2/dummy-test).">
+                                 help="Verifica la conectividad contra la API de Fastrak (/v2/provincias) usando el token y la URL del entorno activo.">
                             <button name="action_fastrak_test_connection" string="Probar Conexión"
                                     type="object" class="btn-secondary" icon="fa-bolt"/>
                         </setting>
@@ -27,7 +27,8 @@
                     <block title="Operación" name="fastrak_operation_container">
                         <setting id="fastrak_sucursal" string="Sucursal y Servicio"
                                  help="Código de sucursal FastTrack y servicio de entrega por defecto.">
-                            <field name="fastrak_codigo_sucursal" placeholder="9999"/>
+                            <field name="fastrak_codigo_sucursal"
+                                   help="Código de sucursal asignado por FastTrack a esta cuenta (no usar el 9999 de la documentación)."/>
                             <field name="fastrak_codigo_servicio" placeholder="004"/>
                             <field name="fastrak_tipo_operacion"/>
                             <field name="fastrak_pago_en"/>
