@@ -48,6 +48,12 @@ def fastrak_map_state(estado):
     return 'en_proceso'
 
 
+def fastrak_partner_field(record, field_name, default=''):
+    """Lee un campo del partner tolerando builds de Odoo donde el campo ya no exista
+    (ej.: ``mobile`` fue consolidado en ``phone`` en Odoo 20)."""
+    return record[field_name] if field_name in record._fields else default
+
+
 def fastrak_split_street(street):
     """Separa una dirección en (calle, altura). Ej.: 'Av. Siempre Viva 742'."""
     street = (street or '').strip()
@@ -211,9 +217,9 @@ class StockPicking(models.Model):
                 'provincia': (partner.state_id.name or '').upper(),
                 'cp': partner.zip or '',
                 'email': partner.email or '',
-                'celular': partner.mobile or partner.phone or '',
+                'celular': fastrak_partner_field(partner, 'mobile') or partner.phone or '',
                 'cuit': partner.vat or '',
-                'info_adicional_1': partner.street2 or '',
+                'info_adicional_1': fastrak_partner_field(partner, 'street2', ''),
             },
             'productos': [{
                 'bultos': self._fastrak_package_count(),
