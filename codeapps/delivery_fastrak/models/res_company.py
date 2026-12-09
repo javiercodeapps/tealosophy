@@ -12,21 +12,21 @@ class ResCompany(models.Model):
     fastrak_environment = fields.Selection(
         [('sandbox', 'Sandbox'), ('prod', 'Producción')],
         string='Entorno Fastrak',
-        default='sandbox',
-        help='URL de la API FastTrack TMS que se usará para generar guías y consultar estados.',
+        default='prod',
+        help='FastTrack habilita un ambiente por cliente con su propia URL y '
+             'token (formato https://fasttrack.proteus.com.ar/api/{cliente}/tms). '
+             'Las credenciales de Sandbox se solicitan aparte a FastTrack.',
     )
     fastrak_url_prod = fields.Char(
         string='URL Producción',
-        default='https://fasttrack.proteus.com.ar/api/tms',
-        help='URL de la API FastTrack TMS de producción que FastTrack '
-             'habilitará para esta cuenta al pasar a producción.',
+        default='https://fasttrack.proteus.com.ar/api/tealosophy/tms',
+        help='URL de la API FastTrack TMS del ambiente de producción '
+             '(formato https://fasttrack.proteus.com.ar/api/{cliente}/tms).',
     )
     fastrak_url_sandbox = fields.Char(
         string='URL Sandbox',
-        default='https://fasttrack.proteus.com.ar/api/tealosophy/tms',
-        help='URL de la API FastTrack TMS del ambiente de pruebas. FastTrack '
-             'habilita una URL por cliente con el formato '
-             'https://fasttrack.proteus.com.ar/api/{cliente}/tms.',
+        help='URL del ambiente de pruebas, si FastTrack la habilita '
+             '(se solicita aparte). Vacía mientras solo se opere en producción.',
     )
     fastrak_api_token = fields.Char(
         string='Token API Fastrak (Sandbox)',
