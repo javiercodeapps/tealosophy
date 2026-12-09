@@ -48,6 +48,24 @@ def fastrak_map_state(estado):
     return 'en_proceso'
 
 
+def fastrak_map_provincia(state):
+    """Devuelve la provincia con el formato del catálogo de Fastrak (/v2/provincias).
+
+    Fastrak exige nombres exactos, sin acentos ("BUENOS AIRES", "CORDOBA"),
+    y CABA se escribe "C.A.B.A." (en Odoo es "Ciudad Autónoma de Buenos Aires").
+    """
+    if not state:
+        return ''
+    text = fastrak_strip_accents(state.name or '').upper().strip()
+    if state.code == 'AR-C' or 'AUTONOMA' in text or 'CAPITAL FEDERAL' in text:
+        return 'C.A.B.A.'
+    if text.startswith('TIERRA DEL FUEGO'):
+        # Odoo usa el nombre completo "Tierra del Fuego, Antártida e Islas
+        # del Atlántico Sur"; Fastrak cataloga la provincia como TIERRA DEL FUEGO.
+        return 'TIERRA DEL FUEGO'
+    return text
+
+
 def fastrak_partner_field(record, field_name, default=''):
     """Lee un campo del partner tolerando builds de Odoo donde el campo ya no exista
     (ej.: ``mobile`` fue consolidado en ``phone`` en Odoo 20)."""
@@ -214,7 +232,7 @@ class StockPicking(models.Model):
                 'piso': '',
                 'dpto': '',
                 'localidad': partner.city or '',
-                'provincia': (partner.state_id.name or '').upper(),
+                'provincia': fastrak_map_provincia(partner.state_id),
                 'cp': partner.zip or '',
                 'email': partner.email or '',
                 'celular': fastrak_partner_field(partner, 'mobile') or partner.phone or '',

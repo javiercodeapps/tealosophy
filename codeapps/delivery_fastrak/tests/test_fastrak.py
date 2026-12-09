@@ -47,6 +47,27 @@ class TestFastrakCommon(TransactionCase):
         self.assertEqual(fastrak_map_state('Estado Rarísimo'), 'en_proceso')
         self.assertEqual(fastrak_map_state(None), 'en_proceso')
 
+    def test_map_provincia(self):
+        from odoo.addons.delivery_fastrak.models.stock_picking import fastrak_map_provincia
+        provincias = self.env['res.country.state'].search([
+            ('country_id', '=', self.env.ref('base.ar').id)])
+        buenos_aires = provincias.filtered(
+            lambda s: s.code == 'AR-B') or provincias[:1]
+        caba = provincias.filtered(lambda s: s.code == 'AR-C')
+        # El catálogo de Fastrak es sin acentos y CABA se escribe "C.A.B.A.".
+        self.assertEqual(fastrak_map_provincia(buenos_aires), 'BUENOS AIRES')
+        self.assertEqual(fastrak_map_provincia(caba), 'C.A.B.A.')
+        self.assertEqual(fastrak_map_provincia(None), '')
+        # Toda provincia de Odoo debe mapear a un nombre del catálogo real.
+        catalogo = {
+            'C.A.B.A.', 'BUENOS AIRES', 'CATAMARCA', 'CORDOBA', 'CORRIENTES',
+            'CHACO', 'CHUBUT', 'ENTRE RIOS', 'FORMOSA', 'JUJUY', 'LA PAMPA',
+            'LA RIOJA', 'MENDOZA', 'MISIONES', 'NEUQUEN', 'RIO NEGRO',
+            'SALTA', 'SAN JUAN', 'SAN LUIS', 'SANTA CRUZ', 'SANTA FE',
+            'SANTIAGO DEL ESTERO', 'TUCUMAN', 'TIERRA DEL FUEGO'}
+        for state in provincias:
+            self.assertIn(fastrak_map_provincia(state), catalogo)
+
     def test_split_street(self):
         from odoo.addons.delivery_fastrak.models.stock_picking import fastrak_split_street
         self.assertEqual(fastrak_split_street('Mariano Ferreyra 1302'), ('Mariano Ferreyra', '1302'))

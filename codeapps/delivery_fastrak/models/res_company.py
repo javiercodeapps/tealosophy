@@ -29,7 +29,9 @@ class ResCompany(models.Model):
     )
     fastrak_codigo_sucursal = fields.Char(
         string='Código de Sucursal',
-        help='Código de sucursal FastTrack del cliente (ej.: 9999).',
+        help='Código de sucursal asignado por FastTrack a esta cuenta '
+             '(NO es el "9999" del ejemplo de la documentación: si no es el '
+             'código correcto la API rechaza la guía con error 1703589167).',
     )
     fastrak_codigo_servicio = fields.Char(
         string='Código de Servicio',

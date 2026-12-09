@@ -1,6 +1,10 @@
+import logging
+
 import requests
 
 from odoo.tools.translate import _
+
+_logger = logging.getLogger(__name__)
 
 FASTRAK_TIMEOUT = 60
 
@@ -27,6 +31,7 @@ class FastrakClient:
         if not self.token:
             raise FastrakApiError(_('No hay token de la API de Fastrak configurado.'))
         url = '%s/%s' % (self.base_url, endpoint.lstrip('/'))
+        _logger.debug('Fastrak POST %s payload=%s', url, payload)
         try:
             response = requests.post(
                 url,
@@ -48,9 +53,20 @@ class FastrakClient:
         except ValueError:
             data = None
         if not response.ok:
-            message = response.reason or ''
-            if isinstance(data, dict):
-                message = data.get('message') or data.get('error') or message
+            if data is None:
+                message = response.text[:500]
+                _logger.error(
+                    'Fastrak %s %s -> %s', response.status_code, url, message)
+            else:
+                message = data.get('message') or ''
+                details = data.get('details')
+                if details:
+                    # El wrapper de Fastrak esconde el error real en "details".
+                    message = '%s | %s' % (message, details)
+                if not message:
+                    message = response.reason or 'error desconocido'
+                _logger.error(
+                    'Fastrak %s %s -> %s', response.status_code, url, data)
             raise FastrakApiError(
                 _('Fastrak respondió error %s en %s: %s') % (response.status_code, url, message)
             )
