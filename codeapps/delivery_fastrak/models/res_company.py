@@ -18,10 +18,15 @@ class ResCompany(models.Model):
     fastrak_url_prod = fields.Char(
         string='URL Producción',
         default='https://fasttrack.proteus.com.ar/api/tms',
+        help='URL de la API FastTrack TMS de producción que FastTrack '
+             'habilitará para esta cuenta al pasar a producción.',
     )
     fastrak_url_sandbox = fields.Char(
         string='URL Sandbox',
-        default='https://fasttrack.proteus.com.ar/api/sandbox/tms',
+        default='https://fasttrack.proteus.com.ar/api/tealosophy/tms',
+        help='URL de la API FastTrack TMS del ambiente de pruebas. FastTrack '
+             'habilita una URL por cliente con el formato '
+             'https://fasttrack.proteus.com.ar/api/{cliente}/tms.',
     )
     fastrak_api_token = fields.Char(
         string='Token API Fastrak',
