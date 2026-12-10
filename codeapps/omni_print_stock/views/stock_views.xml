@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_picking_form_view_inherit_omni_print_stock" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.omni.print.stock</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_omni_scale_wizard" type="object" class="oe_stat_button"
+                        icon="balance-scale" string="Pesar Producto"
+                        invisible="state in ('done', 'cancel')"
+                        groups="stock.group_stock_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Pesar</span>
+                        <span class="o_stat_text">Producto</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

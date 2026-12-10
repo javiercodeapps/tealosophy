@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="omni_scale_wizard_view_form" model="ir.ui.view">
+        <field name="name">omni.scale.picking.wizard.form</field>
+        <field name="model">omni.scale.picking.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Pesar Producto (Balanza)">
+                <group>
+                    <group>
+                        <label for="barcode" string="Producto"/>
+                        <div name="barcode_scan">
+                            <field name="barcode" placeholder="Escanear código del producto..."
+                                   autofocus="autofocus" nolabel="1"/>
+                            <field name="move_id" invisible="1"/>
+                            <field name="is_mass" invisible="1"/>
+                            <field name="scan_error" invisible="not scan_error" class="text-danger fw-bold" nolabel="1"/>
+                        </div>
+                        <field name="product_display" readonly="1" placeholder="(sin producto escaneado)"/>
+                    </group>
+                    <group>
+                        <field name="picking_id" options="{'no_open': True}"/>
+                        <field name="expected_qty" readonly="1"/>
+                        <field name="done_qty" readonly="1"/>
+                        <field name="uom_name" invisible="1"/>
+                        <field name="error_msg" invisible="not error_msg" class="text-danger fw-bold" nolabel="1" colspan="2"/>
+                    </group>
+                </group>
+                <group>
+                    <div class="o_omni_scale_row d-flex align-items-center gap-2">
+                        <widget name="omni_scale_weight_stock" title="Tomar Peso"/>
+                        <field name="weight" readonly="1" force_save="1" class="o_field_float w-25"/>
+                    </div>
+                </group>
+                <footer>
+                    <button name="action_register_replace" string="Registrar (reemplaza cantidad)"
+                            type="object" class="btn-primary" icon="fa-check"
+                            invisible="not move_id or not is_mass"
+                            data-hotkey="q"/>
+                    <button name="action_register_add" string="Sumar a la cantidad"
+                            type="object" class="btn-secondary" icon="fa-plus"
+                            invisible="not move_id or not is_mass"/>
+                    <button name="action_clear_quantity" string="Reiniciar cantidad a cero"
+                            type="object" class="btn-link text-danger"
+                            invisible="not move_id"/>
+                    <button string="Cerrar" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
