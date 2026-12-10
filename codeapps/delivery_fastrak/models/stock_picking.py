@@ -176,6 +176,26 @@ class StockPicking(models.Model):
             description += _(' (y %s más)') % (len(names) - 5)
         return description[:200] or 'Mercadería general'
 
+    def _fastrak_prepare_product(self):
+        """Producto/bulto para /v2/guias.
+
+        El spec OpenAPI marca ``dimensiones`` como opcional, pero el ambiente
+        de producción de FastTrack lo rechaza con:
+        "El array dimenciones es requerido para el producto en posicion: 1".
+        Enviamos dimensiones por defecto (cm) para cumplir el validador real.
+        """
+        self.ensure_one()
+        return {
+            'bultos': self._fastrak_package_count(),
+            'peso': self._fastrak_weight(),
+            'descripcion': self._fastrak_description(),
+            'dimensiones': {
+                'alto': 10.0,
+                'largo': 10.0,
+                'profundidad': 10.0,
+            },
+        }
+
     def _fastrak_get_missing_data(self):
         """Datos requeridos por Fastrak (/v2/guias) que faltan en el albarán.
 
@@ -239,11 +259,7 @@ class StockPicking(models.Model):
                 'cuit': partner.vat or '',
                 'info_adicional_1': fastrak_partner_field(partner, 'street2', ''),
             },
-            'productos': [{
-                'bultos': self._fastrak_package_count(),
-                'peso': self._fastrak_weight(),
-                'descripcion': self._fastrak_description(),
-            }],
+            'productos': [self._fastrak_prepare_product()],
         }
 
     def _fastrak_register_events(self, events, source='api'):
