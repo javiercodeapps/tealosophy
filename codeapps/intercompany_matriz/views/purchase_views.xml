@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_inherit_intercompany_matriz" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.intercompany.matriz</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_intercompany_sale" type="object" class="oe_stat_button"
+                        icon="fa-shopping-cart" string="OV en Casa Matriz"
+                        invisible="not intercompany_sale_id"
+                        groups="stock.group_stock_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">OV en</span>
+                        <span class="o_stat_text">Casa Matriz</span>
+                    </div>
+                </button>
+            </xpath>
+            <field name="partner_ref" position="after">
+                <field name="intercompany_sale_id" invisible="1"/>
+            </field>
+        </field>
+    </record>
+</odoo>

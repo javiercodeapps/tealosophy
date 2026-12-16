@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_no_invoice" model="ir.ui.view">
+        <field name="name">sale.order.form.intercompany.no_invoice</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@id='create_invoice']" position="attributes">
+                <attribute name="invisible">intercompany_no_invoice or (invoice_status != 'to invoice' and not (has_overages and invoice_status == 'upselling'))</attribute>
+            </xpath>
+            <xpath expr="//button[@id='create_invoice_percentage']" position="attributes">
+                <attribute name="invisible">intercompany_no_invoice or (invoice_status != 'no' or state != 'sale')</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

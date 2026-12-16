@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_company_form_inherit_intercompany_matriz" model="ir.ui.view">
+        <field name="name">res.company.form.inherit.intercompany.matriz</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <field name="currency_id" position="after">
+                <field name="casa_matriz"/>
+                <field name="intercompany_sale_journal_id"
+                       invisible="not casa_matriz"/>
+            </field>
+        </field>
+    </record>
+</odoo>
