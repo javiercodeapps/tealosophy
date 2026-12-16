@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pos_combo_compact_view.ComboConfiguratorPopup"
+       t-inherit="point_of_sale.ComboConfiguratorPopup"
+       t-inherit-mode="extension">
+        <xpath expr="//ProductCard[@name='product.display_name']" position="attributes">
+            <attribute name="name">this.getComboCardName(product)</attribute>
+        </xpath>
+    </t>
+</templates>

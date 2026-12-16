@@ -49,4 +49,26 @@
         aspect-ratio: auto !important;
         --lines-clamp: 2;
     }
+
+    // Selected option: invert the card colors. The default selection
+    // indicator (a thin box-shadow outline) is hard to notice on the
+    // compact cards, so a selected card goes dark with light text.
+    label.combo-item.selected {
+        .product {
+            background-color: $o-action !important;
+            border-color: $o-action !important;
+            color: $white !important;
+
+            // Prevent the generic .product hover/active styles from
+            // changing the background of an already selected card.
+            &:hover,
+            &:active {
+                background-color: $o-action !important;
+            }
+        }
+
+        .product-name {
+            color: inherit !important;
+        }
+    }
 }
