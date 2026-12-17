@@ -12,7 +12,9 @@ patch(OrderPaymentValidation.prototype, {
             const missingReason = this.order
                 .getOrderlines()
                 .some(
-                    (line) => line.discount > 0 && !(line.discount_reason || "").trim()
+                    (line) =>
+                        (line.discount > 0 || line.isDiscountLine) &&
+                        !(line.discount_reason || "").trim()
                 );
             if (missingReason) {
                 this.pos.dialog.add(AlertDialog, {
