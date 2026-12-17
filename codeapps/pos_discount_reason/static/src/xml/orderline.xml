@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pos_discount_reason.Orderline"
+       t-inherit="point_of_sale.Orderline"
+       t-inherit-mode="extension">
+        <xpath expr="//ul[hasclass('info-list')]/li[@t-if='vals.discount']" position="after">
+            <li t-if="this.line.discount_reason" class="discount-reason text-break">
+                <i class="oi oi-filled me-1" data-icon="comment" role="img" aria-label="Discount Reason" title="Discount Reason"/>
+                <t t-out="this.line.discount_reason" />
+            </li>
+        </xpath>
+    </t>
+</templates>

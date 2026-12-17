@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_pos_form_discount_reason" model="ir.ui.view">
+        <field name="name">pos.order.form.discount.reason</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list[@name='order_line_list']/field[@name='discount']" position="after">
+                <field name="discount_reason" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='lines']/form//field[@name='discount']" position="after">
+                <field name="discount_reason" readonly="parent.is_refund"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pos_order_line_discount_reason" model="ir.ui.view">
+        <field name="name">pos.order.line.list.discount.reason</field>
+        <field name="model">pos.order.line</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_line"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='discount']" position="after">
+                <field name="discount_reason" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pos_order_line_form_discount_reason" model="ir.ui.view">
+        <field name="name">pos.order.line.form.discount.reason</field>
+        <field name="model">pos.order.line</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_line_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='discount']" position="after">
+                <field name="discount_reason"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

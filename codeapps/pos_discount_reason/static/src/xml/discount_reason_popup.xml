@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pos_discount_reason.DiscountReasonPopup">
+        <Dialog size="this.props.size" title="this.props.title" bodyClass="'py-0'">
+            <textarea
+                t-att-rows="this.props.rows"
+                class="form-control form-control-lg mx-auto"
+                type="text"
+                t-model.proxy="this.state.inputValue"
+                t-ref="this.inputRef"
+                t-att-placeholder="this.props.placeholder"
+                t-on-keydown="this.onKeydown"
+                t-on-paste="this.onPaste"
+            />
+            <div t-if="this.showVirtualKeyboard" class="pos-discount-reason-keyboard mt-3">
+                <t t-foreach="this.keyboardRows" t-as="row" t-key="row_index">
+                    <div class="d-flex justify-content-center gap-1 mb-1">
+                        <t t-foreach="row.split('')" t-as="key" t-key="key_index">
+                            <button
+                                type="button"
+                                class="btn btn-secondary pos-discount-reason-key"
+                                t-on-click="() => this.onVirtualKey(key)"
+                                t-out="key"
+                            />
+                        </t>
+                    </div>
+                </t>
+                <div class="d-flex justify-content-center gap-1">
+                    <button
+                        type="button"
+                        class="btn btn-secondary pos-discount-reason-key pos-discount-reason-key-wide"
+                        t-on-click="() => this.onVirtualKey('Space')"
+                    >Space</button>
+                    <button
+                        type="button"
+                        class="btn btn-secondary pos-discount-reason-key pos-discount-reason-key-wide"
+                        t-on-click="() => this.onVirtualKey('Backspace')"
+                    >&#x232B;</button>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button
+                    class="btn btn-primary"
+                    t-att-disabled="!this.state.inputValue.trim()"
+                    t-on-click="this.confirm"
+                >Apply</button>
+                <button class="btn btn-secondary" t-on-click="this.close">Discard</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

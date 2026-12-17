@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_pos_discount_reason" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.pos.discount.reason</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='pos_pricing_section']" position="after">
+                <block title="POS Discount Reason" id="pos_discount_reason_section">
+                    <setting id="pos_discount_reason_allow" string="Allow POS Discount Reason" help="Ask the cashier for a discount reason when a discount is applied to an order line.">
+                        <field name="pos_discount_reason"/>
+                        <div class="content-group" invisible="not pos_discount_reason">
+                            <div class="mt16">
+                                <field name="pos_discount_reason_required" class="oe_inline"/>
+                                <label for="pos_discount_reason_required" string="Restrict Payment When Not Set Discount Reason" class="o_light_label"/>
+                            </div>
+                            <div class="mt8">
+                                <field name="pos_discount_reason_virtual_keyboard" class="oe_inline"/>
+                                <label for="pos_discount_reason_virtual_keyboard" string="Virtual Keyboard" class="o_light_label"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
