@@ -11,7 +11,7 @@ class FastrakWebhookController(http.Controller):
     """
 
     @http.route(
-        '/fastrak/webhook', type='json', auth='public', methods=['POST'],
+        '/fastrak/webhook', type='jsonrpc', auth='public', methods=['POST'],
         csrf=False, save_session=False)
     def fastrak_webhook(self, **kwargs):
         data = kwargs if kwargs else (request.jsonrequest or {})
