@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vpicktree_ov_state" model="ir.ui.view">
+        <field name="name">stock.picking.list.ov.state</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="ov_ready_state"
+                       optional="show"
+                       widget="badge"
+                       decoration-warning="ov_ready_state == 'pending'"
+                       decoration-success="ov_ready_state == 'ready'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_picking_form_ov_state" model="ir.ui.view">
+        <field name="name">stock.picking.form.ov.state</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="ov_ready_state"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
