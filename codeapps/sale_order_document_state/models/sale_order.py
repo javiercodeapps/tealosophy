@@ -20,6 +20,17 @@ class SaleOrder(models.Model):
         )
         return True
 
+    def _is_preparation_ready(self):
+        """Return True when the OV's derived documents should be Listo."""
+        self.ensure_one()
+        if self.preparation_authorized:
+            return True
+        return any(
+            invoice.payment_state in ('paid', 'in_payment')
+            for invoice in self.invoice_ids
+            if invoice.move_type in ('out_invoice', 'out_receipt')
+        )
+
     def _mark_derived_documents_ready(self):
         """Pass to Listo every picking (preparation/delivery) and MO of the OV."""
         for order in self.sudo():
