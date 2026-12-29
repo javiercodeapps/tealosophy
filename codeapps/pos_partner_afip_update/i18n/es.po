@@ -23,6 +23,16 @@ msgid "Please set the CUIT before updating the data from ARCA."
 msgstr "Cargue el CUIT antes de actualizar los datos desde ARCA."
 
 #. module: pos_partner_afip_update
+#: code:addons/pos_partner_afip_update/models/res_partner.py:0
+msgid "The ARCA padron can only be queried with a CUIT. Please set a valid CUIT on the contact."
+msgstr "El padrón de ARCA sólo permite consultar con un CUIT. Cargue un CUIT válido en el contacto."
+
+#. module: pos_partner_afip_update
+#: code:addons/pos_partner_afip_update/models/res_partner.py:0
+msgid "The CUIT %s is not valid, please correct it before updating from ARCA."
+msgstr "El CUIT %s no es válido, corríjalo antes de actualizar desde ARCA."
+
+#. module: pos_partner_afip_update
 #: code:addons/pos_partner_afip_update/static/src/xml/partner_dialog_buttons.xml:0
 msgid "Update From ARCA"
 msgstr "Actualizar desde ARCA"
