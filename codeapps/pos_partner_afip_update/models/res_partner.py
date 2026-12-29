@@ -44,13 +44,14 @@ class ResPartner(models.Model):
         return {"type": "ir.actions.act_window_close"}
 
     def _ensure_ar_cuit_identifier(self):
-        """Register the CUIT as an AR_CUIT additional identifier when needed.
+        """Make sure the CUIT typed in the VAT field is recognized as such.
 
         In Odoo 20 the AFIP CUIT code ('80') is derived from the additional
-        identifiers or from an Argentine address. When the CUIT is just typed
-        in the VAT field of a contact without country (typical from the PoS),
-        ensure_vat() does not recognize it. Registering the identifier here is
-        equivalent to using the identifiers button on the contact form.
+        identifiers or from an Argentine address. When the contact has no
+        country, the CUIT is not recognized; in that case we default the
+        country to Argentina. If the address has another country set, we
+        register the CUIT as an AR_CUIT additional identifier instead (same
+        as using the identifiers button on the contact form).
         """
         self.ensure_one()
         if self.l10n_ar_afip_code == AR_CUIT_AFIP_CODE:
@@ -66,11 +67,14 @@ class ResPartner(models.Model):
             raise UserError(
                 _("The CUIT %s is not valid, please correct it before updating from ARCA.", self.vat)
             )
-        self.write(
-            {
-                "additional_identifiers": {
-                    **(self.additional_identifiers or {}),
-                    "AR_CUIT": vat,
-                },
-            }
-        )
+        if not self.country_id:
+            self.country_id = self.env.ref("base.ar")
+        if self.l10n_ar_afip_code != AR_CUIT_AFIP_CODE:
+            self.write(
+                {
+                    "additional_identifiers": {
+                        **(self.additional_identifiers or {}),
+                        "AR_CUIT": vat,
+                    },
+                }
+            )
