@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="pos_partner_afip_update.PartnerDialogButtons" t-inherit="web.FormView.DialogButtons">
+        <xpath expr="//button[hasclass('o_form_button_save')]" position="before">
+            <button type="button" class="btn btn-secondary" t-on-click.stop="() => this.updatePartnerFromAfip()">
+                Update From ARCA
+            </button>
+        </xpath>
+    </t>
+
+</templates>
